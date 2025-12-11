@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ poll.question }}</h1>
+<form method="POST">
+    {% csrf_token %}
+    {% for option in poll.options.all %}
+    <input type="radio" name="option" value="{{ option.id }}" required> {{ option.option_text }} ({{ option.votes }} votes)<br>
+    {% endfor %}
+    <br>
+    <button type="submit">Vote</button>
+</form>
+{% endblock %}

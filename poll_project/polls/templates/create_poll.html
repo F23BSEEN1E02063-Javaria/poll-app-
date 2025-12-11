@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Create a Poll</h1>
+<form method="POST">
+    {% csrf_token %}
+    <label>Poll Question:</label><br>
+    <input type="text" name="question" required><br><br>
+
+    <label>Options:</label><br>
+    <input type="text" name="options"><br>
+    <input type="text" name="options"><br>
+    <input type="text" name="options"><br>
+
+    <button type="submit">Create Poll</button>
+</form>
+{% endblock %}

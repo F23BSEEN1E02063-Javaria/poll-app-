@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>All Polls</h1>
+{% for poll in polls %}
+<div class="poll-card">
+    <h3>{{ poll.question }}</h3>
+    <p>Total Options: {{ poll.options.count }}</p>
+    <a href="{% url 'poll_detail' poll.id %}">View Poll</a>
+</div>
+{% empty %}
+<p>No polls yet!</p>
+{% endfor %}
+{% endblock %}
